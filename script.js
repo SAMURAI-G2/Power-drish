@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Fade-in section animation
     const elements = document.querySelectorAll(".fade-in");
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -10,7 +9,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }, {threshold: 0.2});
     elements.forEach(element => { observer.observe(element); });
 
-    // Language panel animation and placement
+
+    const themeToggle = document.getElementById('theme-icon');
+
+
+if (localStorage.getItem('theme') === 'light') {
+  document.body.classList.remove('dark-theme');
+  themeToggle.textContent = '🌙'; 
+} else {
+  
+  document.body.classList.add('dark-theme');
+  themeToggle.textContent = '☀️';
+}
+
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('dark-theme');
+  
+  if (document.body.classList.contains('dark-theme')) {
+    themeToggle.textContent = '☀️';
+    localStorage.setItem('theme', 'dark');
+  } else {
+    themeToggle.textContent = '🌙';
+    localStorage.setItem('theme', 'light');
+  }
+});
+
+
+
     const langBtn = document.getElementById('langBtn');
     const langMenu = document.getElementById('langMenu');
     langBtn.addEventListener('click', (e) => {
@@ -23,7 +48,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Translations
     const translations = {
         en: {
             aboutMeTitle: "About me",
