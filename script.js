@@ -9,33 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, {threshold: 0.2});
     elements.forEach(element => { observer.observe(element); });
 
-
-    const themeToggle = document.getElementById('theme-icon');
-
-
-if (localStorage.getItem('theme') === 'light') {
-  document.body.classList.remove('dark-theme');
-  themeToggle.textContent = '🌙'; 
-} else {
-  
-  document.body.classList.add('dark-theme');
-  themeToggle.textContent = '☀️';
-}
-
-themeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('dark-theme');
-  
-  if (document.body.classList.contains('dark-theme')) {
-    themeToggle.textContent = '☀️';
-    localStorage.setItem('theme', 'dark');
-  } else {
-    themeToggle.textContent = '🌙';
-    localStorage.setItem('theme', 'light');
-  }
-});
-
-
-
     const langBtn = document.getElementById('langBtn');
     const langMenu = document.getElementById('langMenu');
     langBtn.addEventListener('click', (e) => {
