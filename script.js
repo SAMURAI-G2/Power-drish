@@ -76,13 +76,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('langBtn').textContent = translations[lang].languageBtn;
   }
 
-  // Переключение языка
   document.querySelectorAll('#langMenu a').forEach(link => {
     link.addEventListener('click', function(e){
       e.preventDefault();
       const lang = this.getAttribute('data-lang');
       setLanguage(lang);
-      // Обновляем подсказку для тач-устройств после смены языка
       updateHoverHint(lang);
       langMenu.classList.remove('menu-active');
     });
@@ -90,7 +88,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   setLanguage('en');
 
-  // ===== Мобильное меню =====
   const menuToggle = document.getElementById('menuToggle');
   const topPanel = document.querySelector('.top-panel');
   const primaryNav = document.getElementById('primaryNav');
@@ -119,7 +116,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ===== Подсказка для тач: меняем "Hover" на "Swipe" =====
   function updateHoverHint(currentLang) {
     const hint = document.querySelector('p3');
     if (!hint) return;

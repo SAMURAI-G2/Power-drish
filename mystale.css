@@ -455,10 +455,8 @@ p3{
   opacity: 1;
 }
 
-/* Кнопка меню по умолчанию скрыта (только для mobile внизу) */
 .menu-toggle { display: none; }
 
-/* ===== Мобильная адаптация (только телефоны) ===== */
 @media (max-width: 767px) {
   html { font-size: 16px; }
 
